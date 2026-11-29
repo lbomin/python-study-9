@@ -21,6 +21,39 @@
 # 출력 예)
 # 사용 가능한 비밀번호입니다
 
+while True:
+    pw = input('비밀번호 입력: ')
+
+    valid = True
+    number = False
+    english = False
+
+    for i in pw:
+        if i.isdigit():
+            number = True
+        if i.isascii() and i.isalpha():
+            english = True
+
+    if len(pw) < 8:
+        print('8자 이상이어야 합니다')
+        valid = False
+
+    if ' ' in pw:
+        print('공백을 포함할 수 없습니다')
+        valid = False
+
+    if not number:
+        print('숫자를 1개 이상 포함해야 합니다')
+        valid = False
+
+    if not english:
+        print('영문자를 1개 이상 포함해야 합니다')
+        valid = False
+
+    if valid:
+        print('사용 가능한 비밀번호입니다')
+        break
+
 # ──────────────────────────────
 # 문제2) 단어 빈도 세기 [문자열 메서드, 딕셔너리, for]
 # s = 'Python is fun. Python is easy! Learning python is FUN?'
@@ -36,6 +69,31 @@
 # learning 1
 # 가장 많이 나온 단어: python 3
 
+s = 'Python is fun. Python is easy! Learning python is FUN?'
+
+s = s.lower()
+
+for i in '.,!?':
+    s = s.replace(i, '')
+
+words = s.split()
+result = {}
+
+for i in words:
+    result[i] = result.get(i, 0) + 1
+
+max_word = ''
+max_count = 0
+
+for i in result:
+    print(i, result[i])
+
+    if result[i] > max_count:
+        max_word = i
+        max_count = result[i]
+
+print('가장 많이 나온 단어:', max_word, max_count)
+
 # ──────────────────────────────
 # 문제3) 소수 찾기 [중첩 반복, break, for-else]
 # 숫자 N을 입력 받아서 2부터 N까지의 소수(1과 자기 자신으로만 나누어떨어지는 수)를
@@ -45,6 +103,19 @@
 # 출력 예)
 # [2, 3, 5, 7, 11, 13, 17, 19, 23, 29]
 # 소수의 개수: 10
+
+n = int(input('숫자 입력: '))
+result = []
+
+for i in range(2, n + 1):
+    for j in range(2, i):
+        if i % j == 0:
+            break
+    else:
+        result.append(i)
+
+print(result)
+print('소수의 개수:', len(result))
 
 # ──────────────────────────────
 # 문제4) 좌석 예약 [2차원 리스트, while, 조건문]
@@ -65,6 +136,38 @@
 # 3행: O O O O X
 # 남은 좌석: 13
 
+seat = [
+    ['O', 'O', 'O', 'O', 'O'],
+    ['O', 'O', 'O', 'O', 'O'],
+    ['O', 'O', 'O', 'O', 'O']
+]
+
+while True:
+    s = input('행 열 입력: ')
+
+    if s == 'q':
+        break
+
+    row, col = map(int, s.split())
+
+    if row < 1 or row > 3 or col < 1 or col > 5:
+        print('없는 좌석입니다')
+
+    elif seat[row - 1][col - 1] == 'X':
+        print('이미 예약된 좌석입니다')
+
+    else:
+        seat[row - 1][col - 1] = 'X'
+        print(f'{row}행 {col}열 예약 완료')
+
+count = 0
+
+for i in range(len(seat)):
+    print(f'{i + 1}행:', ' '.join(seat[i]))
+    count += seat[i].count('O')
+
+print('남은 좌석:', count)
+
 # ──────────────────────────────
 # 문제5) 출석부 비교 [리스트, in / not in]
 # mon = ['김철수', '이영희', '박민수', '최지우', '정하늘']
@@ -80,3 +183,25 @@
 # 월요일만: ['박민수', '정하늘']
 # 화요일만: ['한별', '오세훈']
 # 출석한 학생 수: 7
+
+mon = ['김철수', '이영희', '박민수', '최지우', '정하늘']
+tue = ['이영희', '최지우', '한별', '김철수', '오세훈']
+
+both = []
+mon_only = []
+tue_only = []
+
+for i in mon:
+    if i in tue:
+        both.append(i)
+    else:
+        mon_only.append(i)
+
+for i in tue:
+    if i not in mon:
+        tue_only.append(i)
+
+print('이틀 모두:', both)
+print('월요일만:', mon_only)
+print('화요일만:', tue_only)
+print('출석한 학생 수:', len(both + mon_only + tue_only))
